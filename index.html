@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Continuo: how it works</title>
-<meta name="description" content="Continuo: play guitar, and a band of drums and bass plays along, live. Five short videos on how it works, and the study lessons behind them.">
+<meta name="description" content="You play guitar. Drums and bass follow you, live. A University of Melbourne engineering capstone, 2026, with live demos and short videos on how it works.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jaime-ore.github.io/continuo/">
+<meta property="og:title" content="Continuo: a live band that follows your guitar">
+<meta property="og:description" content="You play guitar. Drums and bass follow you, live. A University of Melbourne engineering capstone, 2026, with live demos and short videos on how it works.">
+<meta property="og:image" content="https://jaime-ore.github.io/continuo/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hands playing an acoustic guitar, beside the live screen showing the notes, drums and bass">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;650&display=swap" rel="stylesheet">
@@ -63,15 +72,14 @@ h1 {
   margin: 0 0 18px;
 }
 .lede { font-size: clamp(17px, 2.2vw, 20px); line-height: 1.5; max-width: 62ch; margin: 0 0 22px; }
-.stats { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 22px; padding: 0; list-style: none; }
-.stats b { font: 600 26px/1 var(--font-display); color: var(--lead); display: block; font-variant-numeric: tabular-nums; }
-.stats span { font-size: 13px; color: var(--ink-muted); }
+.award { font-size: 15px; font-weight: 500; line-height: 1.45; color: var(--lead); max-width: 62ch; margin: 0 0 22px; }
+.top-demo { max-width: 860px; margin: 0 0 22px; }
 .team { font-size: 14px; color: var(--ink-muted); max-width: 70ch; margin: 0; }
 .team strong { color: var(--ink); font-weight: 500; }
 
 /* start here */
 .start { display: grid; gap: 12px; grid-template-columns: 1fr; margin: 36px 0 8px; }
-@media (min-width: 720px) { .start { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 720px) { .start { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } }
 .start a {
   display: block; text-decoration: none; color: var(--ink); background: var(--surface-2);
   border-radius: 16px; padding: 16px 18px; border: 1px solid transparent;
@@ -102,13 +110,14 @@ h1 {
 .demos h2 { font: 600 clamp(26px, 3.8vw, 34px)/1.12 var(--font-display); letter-spacing: var(--track-display); margin: 0 0 6px; }
 .demos .feat-lede { margin-bottom: 18px; }
 .demos .grid { grid-template-columns: 1fr; gap: 16px; }
-@media (min-width: 760px) { .demos .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 760px) { .demos .grid { grid-template-columns: repeat(3, 1fr); } }
 .card.demo { padding: 0 0 14px; }
 .demo video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #201d18; border-bottom: 1px solid var(--line); }
 .demo .card-top, .demo h4, .demo p { padding: 0 14px; }
 .demo .card-top { padding-top: 10px; }
 .study-head { margin: 64px 0 0; padding-top: 28px; border-top: 2px solid var(--line); }
 .study-head h2 { font: 600 clamp(22px, 3vw, 28px)/1.15 var(--font-display); margin: 0 0 6px; }
+.recorded { font-size: 14px; color: var(--ochre); margin: 0 0 16px; }
 .study-head p { font-size: 15px; color: var(--ink-muted); max-width: 70ch; margin: 0; }
 
 /* topics */
@@ -209,22 +218,20 @@ footer { margin: 72px 0 0; padding: 22px 0 40px; border-top: 1px solid var(--lin
 
 <main id="library" class="wrap">
   <section class="hero">
-    <p class="eyebrow">ENGR90037 Engineering Capstone, University of Melbourne, 2026</p>
+    <p class="eyebrow">Engineering capstone, University of Melbourne, 2026</p>
     <h1>Continuo</h1>
-    <p class="lede">Play guitar, and a band plays along: drums and bass that decide each 16th note before it happens. Five short videos follow the signal from the string to the speakers; the study lessons below them go into every part in depth, from the data to the models and the tests.</p>
-    <ul class="stats" id="stats"></ul>
-    <p class="team">A University of Melbourne engineering capstone, 2026. Team E-12-MJON-040: Jaime Orelowitz, Sena Fukushima, Ravindi Gamage, Felix Liu. Supervisor: Prof. Jonathan Manton.</p>
+    <p class="lede">You play guitar. Drums and bass follow you, live.</p>
+    <p class="award">Winner of the Electrical and Electronic Engineering Discipline Merit Award, Endeavour, Semester 2 2026</p>
+    <div class="card demo top-demo">
+      <video controls playsinline preload="none" poster="videos/demos/acdc.jpg" src="videos/demos/acdc.mp4"></video>
+      <div class="card-top"><span class="card-id">AC/DC</span><span>3:10</span></div>
+      <h4>Highway to Hell</h4><p>Sena on guitar, Continuo on drums and bass, live in the lab on 23 October 2026</p></div>
+    <p class="team">Made by Jaime Orelowitz, Sena Fukushima, Ravindi Gamage and Felix Liu. Supervisor: Prof. Jonathan Manton.</p>
   </section>
-  <nav class="start" id="start" aria-label="Start here"></nav>
-  <section class="feat" id="featured"></section>
   <section class="demos" id="demos">
-    <h2>Demos</h2>
-    <p class="feat-lede">Sena plays four songs and Continuo plays drums and bass along with him, live, in the lab on 23 October 2026. In three of them the live screen, recorded at the same moment, sits beside him: the notes the FPGA hears on each string, and the drums and bass the models play.</p>
+    <h2>More demos</h2>
+    <p class="feat-lede">Sena plays three more songs and Continuo plays drums and bass along with him, live, in the lab on 23 October 2026. In two of them the live screen, recorded at the same moment, sits beside him: the notes the FPGA hears on each string, and the drums and bass the models play.</p>
     <div class="grid">
-      <div class="card demo">
-        <video controls playsinline preload="none" poster="videos/demos/acdc.jpg" src="videos/demos/acdc.mp4"></video>
-        <div class="card-top"><span class="card-id">AC/DC</span><span>3:10</span></div>
-        <h4>Highway to Hell</h4><p>Phone video beside the live screen</p></div>
       <div class="card demo">
         <video controls playsinline preload="none" poster="videos/demos/arctic-monkeys.jpg" src="videos/demos/arctic-monkeys.mp4"></video>
         <div class="card-top"><span class="card-id">Arctic Monkeys</span><span>4:09</span></div>
@@ -244,8 +251,11 @@ footer { margin: 72px 0 0; padding: 22px 0 40px; border-top: 1px solid var(--lin
         document.querySelectorAll(".demo video").forEach(o => { if (o !== v) o.pause(); })));
     </script>
   </section>
+  <nav class="start" id="start" aria-label="Start here"></nav>
+  <section class="feat" id="featured"></section>
   <div class="study-head" id="study-head"><h2>The study lessons</h2>
-    <p>You can learn about every part of the generative system with the explainer videos below!</p></div>
+    <p>You can learn about every part of the generative system with the explainer videos below!</p>
+    <p>Recorded before the first live session on 17 October 2026, so some lessons describe live playing as still to come.</p></div>
   <div id="topics"></div>
   <footer>Animated with ManimGX and narrated with Kokoro text to speech. Every number on screen comes from the
     project's own code and runs. Subtitles are under CC in the player.</footer>
@@ -266,6 +276,7 @@ footer { margin: 72px 0 0; padding: 22px 0 40px; border-top: 1px solid var(--lin
       <div class="now-id" id="now-id"></div>
       <h1 id="now-title"></h1>
       <p class="teaches" id="now-teaches"></p>
+      <p class="recorded hidden" id="now-recorded">Recorded before the first live session on 17 October 2026.</p>
       <div class="controls">
         <a class="navbtn" id="prev" href="#">&larr; Previous</a>
         <a class="navbtn" id="next" href="#">Next &rarr;</a>
@@ -324,16 +335,10 @@ footer { margin: 72px 0 0; padding: 22px 0 40px; border-top: 1px solid var(--lin
 
   // library
   function renderLibrary() {
-    const secs = SEQ.reduce((a, l) => a + l.seconds, 0);
-    const built = TOPICS.filter(t => t.lessons.length).length;
-    $("stats").innerHTML = [
-      [SEQ.length, "lessons"], [(secs / 3600).toFixed(1), "hours"], [built, "topics"],
-    ].map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join("");
-
     const last = store.get("last", null);
     const picks = [];
     if (last && BY[last] && !prog[last]?.done) picks.push(["Continue", BY[last]]);
-    picks.push(["Start here", BY["0.1"] || BY["1.1"]], ["Go deeper", BY["1.1"]], ["The main model", BY["4.7.0"]]);
+    picks.push(["Start here", BY["0.1"] || BY["1.1"]], ["The main model", BY["4.7.0"]]);
     $("start").innerHTML = picks.filter(p => p[1]).slice(0, 3).map(([k, l]) =>
       `<a href="#${esc(l.id)}"><div class="k">${k}</div><div class="t">${esc(l.id)} ${esc(l.title)}</div>
        <div class="m">${mins(l.seconds)} min, ${esc(l.topic.name)}</div></a>`).join("");
@@ -349,7 +354,7 @@ footer { margin: 72px 0 0; padding: 22px 0 40px; border-top: 1px solid var(--lin
     $("featured").classList.toggle("hidden", !feat);
     $("study-head").classList.toggle("hidden", !feat || TOPICS.length < 2);
 
-    $("topics").innerHTML = TOPICS.filter(t => t !== feat).map(t => {
+    $("topics").innerHTML = TOPICS.filter(t => t !== feat && t.lessons.length).map(t => {
       const own = t.lessons.filter(l => !l.joined);
       const tot = own.reduce((a, l) => a + l.seconds, 0);
       const seen = own.filter(l => prog[l.id]?.done).length;
@@ -445,6 +450,7 @@ footer { margin: 72px 0 0; padding: 22px 0 40px; border-top: 1px solid var(--lin
       : `Lesson ${l.id}, ${l.topic.name}, ${clock(l.seconds)}`;
     $("now-title").textContent = l.title;
     $("now-teaches").textContent = l.teaches;
+    $("now-recorded").classList.toggle("hidden", l.topic.n === "0");
 
     video.pause();
     video.innerHTML = "";
